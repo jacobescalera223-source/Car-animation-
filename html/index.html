@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Animation</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+
+  /* Road line */
+  .road {
+    position: absolute; left: 0; right: 0; bottom: 40px;
+    height: 4px; background: #ddd;
+  }
+
+  /* The whole car moves left -> right forever */
+  .car {
+    position: absolute;
+    bottom: 40px;
+    width: 300px; height: 170px;
+    left: -320px;
+    animation: drive 6s linear infinite;
+  }
+  @keyframes drive {
+    from { left: -320px; }
+    to   { left: 100vw; }
+  }
+
+  /* Car body (black) */
+  .body {
+    position: absolute; bottom: 30px; left: 0;
+    width: 300px; height: 75px;
+    background: #000;
+    border-radius: 20px 45px 15px 15px;
+  }
+
+  /* Roof (green) + window (light violet) */
+  .roof {
+    position: absolute; bottom: 105px; left: 80px;
+    width: 150px; height: 70px;
+    background: #1fa84f;
+    border-radius: 75px 75px 0 0;
+  }
+  .window {
+    position: absolute; bottom: 0; left: 19px;
+    width: 112px; height: 55px;
+    background: #d8b4fe;
+    border-radius: 56px 56px 0 0;
+  }
+
+  /* Wheels = face logo, spinning */
+  .wheel {
+    position: absolute; bottom: 0;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: spin 2s linear infinite;
+  }
+  .wheel.back  { left: 5px; }
+  .wheel.front { right: 5px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="road"></div>
+
+  <div class="car">
+    <div class="roof"><div class="window"></div></div>
+    <div class="body"></div>
+    <!-- jacob.png must be in the SAME folder as this file -->
+    <img class="wheel back"  src="jacob.png" alt="face">
+    <img class="wheel front" src="jacob.png" alt="face">
+  </div>
+</body>
+</html>
